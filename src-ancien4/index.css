@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* La police est dans le projet : rien à installer, et elle marche sans internet */
+@font-face {
+  font-family: "Archivo";
+  src: url("./fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* Toutes les couleurs de l'application sont ici */
+@theme {
+  --font-sans: "Archivo", sans-serif;
+
+  --color-noir: #0d0d0d;        /* menu et blocs importants */
+  --color-rouge: #d2141b;       /* action principale, meilleurs scores */
+  --color-rouge-dark: #a50f15;  /* bouton rouge survolé */
+  --color-rouge-vif: #ff3b3f;   /* rouge posé sur du noir */
+  --color-ink: #111111;         /* texte */
+  --color-muted: #5c5c5c;       /* texte secondaire */
+  --color-pale: #c4c4c4;        /* texte secondaire sur du noir */
+  --color-line: #dedede;        /* séparations */
+  --color-soft: #f1f1f1;        /* fond gris clair */
+  --color-proof: #ffdcdc;       /* surligneur des preuves du CV */
+}
+
+@layer base {
+  body { @apply bg-white text-base text-ink; }
+  h1, h2 { font-stretch: 112%; }
+  h1 { @apply text-4xl font-extrabold tracking-tight; }
+  h2 { @apply text-xl font-bold; }
+  h3 { @apply text-lg font-bold; }
+  button { @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-50; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-rouge; }
+}
+
+/* Styles réutilisés dans plusieurs pages */
+@layer components {
+  .section { @apply border-t-3 border-ink pt-4; }
+  .panel { @apply rounded-xl bg-noir p-6 text-white; }
+
+  .btn-main, .btn-black, .btn-soft, .btn-night { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-[1.5px] px-4 py-2 font-semibold whitespace-nowrap transition-colors; }
+  .btn-main { @apply border-rouge bg-rouge text-white not-disabled:hover:border-rouge-dark not-disabled:hover:bg-rouge-dark; }
+  .btn-black { @apply border-ink bg-ink text-white not-disabled:hover:bg-[#3a3a3a]; }
+  .btn-soft { @apply border-[#c4c4c4] bg-white text-ink not-disabled:hover:border-ink; }
+  .btn-night { @apply border-[#8a8a8a] bg-noir text-white not-disabled:hover:border-white; }
+
+  .tab { @apply inline-flex min-h-11 items-center gap-2 rounded-md bg-soft px-4 py-1.5 text-left font-medium not-disabled:hover:bg-line; }
+  .tab[aria-pressed="true"] { @apply bg-ink font-bold text-white; }
+
+  .field { @apply mt-1.5 block min-h-12 w-full rounded-md border-[1.5px] border-[#8a8a8a] bg-white px-3.5 py-2.5 font-normal; }
+  .alert { @apply rounded-md border-[1.5px] border-rouge bg-[#fff3f3] p-4; }
+  .notice { @apply rounded-md bg-soft p-4 font-medium; }
+}
+
+/* Petites animations : ouverture d'une fenêtre, remplissage de l'anneau du score */
+@keyframes pop {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@keyframes fill-ring {
+  from { stroke-dashoffset: 100; }
+}
+dialog[open] { animation: pop 0.2s ease-out; }
+.score-ring { animation: fill-ring 0.9s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  dialog[open], .score-ring { animation: none; }
+}

@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/source-sans-3";
+
+@theme {
+  --font-title: "Bricolage Grotesque Variable", sans-serif;
+  --font-sans: "Source Sans 3 Variable", sans-serif;
+
+  --color-pine: #17332b;   /* vert foncé : textes, menu, boutons */
+  --color-mist: #e3eae5;   /* vert pâle : fonds secondaires */
+  --color-line: #c6d2ca;   /* lignes de séparation */
+  --color-muted: #41594f;  /* textes secondaires */
+  --color-marker: #ffe36e; /* jaune : surligneur */
+}
+
+body {
+  @apply bg-white text-lg text-pine;
+}
+
+h1, h2, h3 {
+  @apply font-title;
+}
+
+button {
+  @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-60;
+}

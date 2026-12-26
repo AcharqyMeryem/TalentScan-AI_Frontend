@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/source-sans-3";
+
+/* Toutes les couleurs de l'application sont ici */
+@theme {
+  --font-title: "Bricolage Grotesque Variable", sans-serif;
+  --font-sans: "Source Sans 3 Variable", sans-serif;
+
+  --color-wine: #6e1f38;    /* bordeaux : menu, boutons, titres forts */
+  --color-wine-dark: #50142a;
+  --color-rose: #f3e4e7;    /* rose doux : boutons secondaires, badges */
+  --color-ground: #faf6f7;  /* fond de page */
+  --color-line: #e6d5d9;    /* bordures */
+  --color-ink: #2e1a21;     /* texte */
+  --color-muted: #6d565e;   /* texte secondaire */
+  --color-marker: #fbe6ae;  /* surligneur des preuves */
+  --color-leaf: #dfeadf;    /* vert doux : réussi */
+}
+
+@layer base {
+  body { @apply bg-ground text-lg text-ink; }
+  h1, h2, h3 { @apply font-title; }
+  button { @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-50; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-wine; }
+}
+
+/* Styles réutilisés dans plusieurs pages */
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-white p-6; }
+  .btn-main, .btn-soft, .btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-semibold whitespace-nowrap transition-colors; }
+  .btn-main { @apply bg-wine text-white enabled:hover:bg-wine-dark; }
+  .btn-soft { @apply bg-rose text-wine enabled:hover:bg-line; }
+  .btn-danger { @apply bg-white text-red-800 ring-1 ring-red-200 ring-inset enabled:hover:bg-red-50; }
+  .field { @apply mt-1 block w-full rounded-lg border border-[#a58c94] bg-white px-3 py-2.5 font-normal; }
+  .alert { @apply rounded-lg bg-red-50 p-4 text-red-900; }
+}
+
+/* Petite animation d'ouverture des fenêtres */
+@keyframes pop {
+  from { opacity: 0; transform: translateY(12px); }
+}
+dialog[open] { animation: pop 0.2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] { animation: none; }
+}

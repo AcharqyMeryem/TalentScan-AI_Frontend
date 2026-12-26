@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* La police est dans le projet : rien à installer, et elle marche sans internet */
+@font-face {
+  font-family: "Onest";
+  src: url("./fonts/onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Toutes les couleurs de l'application sont ici */
+@theme {
+  --font-sans: "Onest", sans-serif;
+
+  --color-ink: #12203f;      /* texte */
+  --color-muted: #4a5878;    /* texte secondaire */
+  --color-line: #dbe3f3;     /* séparations et fonds de barres */
+  --color-bleu: #2563eb;     /* couleur principale */
+  --color-lavande: #5a6cf6;  /* transition */
+  --color-aqua: #22c3d6;     /* turquoise */
+  --color-ciel: #e4ecfb;     /* fond bleu très pâle */
+  --color-erreur: #b42318;   /* messages d'erreur seulement */
+}
+
+@layer base {
+  body {
+    @apply min-h-screen overflow-x-clip text-base text-ink;
+    background:
+      radial-gradient(60% 620px at 4% 0, #cfe0ff, #cfe0ff00),
+      radial-gradient(55% 640px at 98% 4%, #c9f1f6, #c9f1f600),
+      radial-gradient(60% 520px at 70% 100%, #d2dbff, #d2dbff00),
+      radial-gradient(45% 460px at 6% 100%, #d0f4ec, #d0f4ec00),
+      #f1f6ff;
+  }
+  h1 { @apply text-3xl font-bold tracking-tight break-words sm:text-4xl; }
+  h2 { @apply text-xl font-bold break-words; }
+  h3 { @apply font-bold; }
+  button { @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-50; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-bleu; }
+}
+
+/* Styles réutilisés dans plusieurs pages */
+@layer components {
+  .glass { @apply rounded-3xl border border-white bg-white/80; }
+
+  .btn-main, .btn-soft { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 text-center font-semibold transition-transform not-disabled:hover:-translate-y-0.5; }
+  .btn-main { @apply text-white; background: linear-gradient(100deg, #2563eb, #4f46e5); }
+  .btn-soft { @apply bg-white; }
+  .glass .btn-soft { @apply bg-ciel; }
+
+  /* Groupe de boutons dont un seul est actif */
+  .switch { @apply flex gap-0.5 rounded-full bg-ciel p-1; }
+  .switch button { @apply min-h-11 flex-1 rounded-full px-3 text-[0.95rem] font-semibold; }
+  .switch button[aria-pressed="true"] { @apply bg-white; }
+
+  .field { @apply mt-1.5 block min-h-12 w-full rounded-xl border-[1.5px] border-[#8b9bbd] bg-white px-3.5 py-2.5 font-normal; }
+  .alert { @apply rounded-2xl border-[1.5px] border-erreur bg-white p-4 text-erreur; }
+  .notice { @apply rounded-2xl p-4 font-medium; background: linear-gradient(100deg, #d3e2ff, #d8f0fb 60%, #c8f3ea); }
+
+  /* Preuve trouvée dans le CV : le surligneur avance de gauche à droite */
+  .proof {
+    @apply rounded-lg px-1.5 py-0.5 text-ink box-decoration-clone;
+    background: linear-gradient(100deg, #d3e2ff, #d8f0fb 60%, #c8f3ea) no-repeat 0 0 / 100% 100%;
+    animation: highlight 0.6s ease-out backwards;
+  }
+}
+
+/* --score est un nombre animé : l'anneau se remplit de 0 jusqu'au score */
+@property --score { syntax: "<number>"; inherits: true; initial-value: 0; }
+.score-ring {
+  background: conic-gradient(var(--color-bleu), var(--color-lavande) calc(var(--score) * 0.5%), var(--color-aqua) calc(var(--score) * 1%), var(--color-line) 0);
+  transition: --score 0.9s ease-out;
+  animation: ring 0.9s ease-out;
+}
+.bar-fill { background: linear-gradient(90deg, var(--color-bleu), var(--color-lavande), var(--color-aqua)); animation: grow 0.9s ease-out; }
+
+/* Dossier d'une offre */
+.folder-back { background: linear-gradient(120deg, #5b8dff, #58c9e6); }
+.folder-back::before { content: ""; position: absolute; left: 0; top: -22px; width: 42%; height: 23px; border-radius: 18px 18px 0 0; background: #5b8dff; }
+.folder-front { background: linear-gradient(125deg, #e3ecff, #d9f3f8); transform-origin: bottom; transition: transform 0.4s; }
+.folder:hover .folder-front, .folder:focus-visible .folder-front { transform: perspective(800px) rotateX(-14deg); }
+.paper { animation: drop 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) backwards; transition: translate 0.35s; }
+.folder:hover .paper { translate: 0 -12px; }
+
+/* Espace de travail d'une offre */
+.stage { background: linear-gradient(125deg, #a9c9ff, #bfc6ff 46%, #a3e2f3 80%, #b8efe1); }
+.sheet { animation: sheet 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fly-in { animation: fly 0.55s cubic-bezier(0.3, 1.2, 0.5, 1) backwards; }
+.scan { background: linear-gradient(#22c3d600, #22c3d640); border-bottom: 3px solid var(--color-bleu); animation: scan 1.4s ease-in-out infinite alternate; }
+
+@keyframes highlight { from { background-size: 0 100%; } }
+@keyframes ring { from { --score: 0; } }
+@keyframes grow { from { width: 0; } }
+@keyframes drop { from { translate: 0 -170px; opacity: 0; } }
+@keyframes sheet { from { transform: translateY(46px) rotate(2deg); opacity: 0; } }
+@keyframes fly { from { transform: translate(60px, -90px) rotate(-6deg); opacity: 0; } }
+@keyframes scan { from { top: -4rem; } to { top: calc(100% - 4rem); } }
+@keyframes pop { from { opacity: 0; transform: translateY(14px); } }
+dialog[open] { animation: pop 0.2s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
